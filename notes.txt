@@ -1,0 +1,33 @@
+A subquery is a query in-side a query
+
+sub query/inner query is the same.
+
+why should we use :
+1. To avoid Hardcoding 
+2. IN future if we modify the table , it may lead to inproper output.We can stop it.
+
+
+different types of subquery:
+1. Scalar subquery
+	It always return one row and one column 
+	-- when ever you write a subquery with a join/where clause the sql treats it as a seperate table (it is not the original)
+	Ex: Find the employes who have sal greater than the avg sal.
+	
+2. multiple row subquery
+	multiple column and multiple row:
+	Ex: Find the employes who earn highes sal from each dep
+	
+	only 1 column and multiple rows:
+	Ex:Find the dep who do not have any employees
+	
+	
+Both the above 2 types are independent or have no realtion with the outer query 
+	
+3. Correlated subquery:
+	The query is dependent on the outer query .
+	Ex:Find the employees in each dep who earn  more than the average salary in that department. 
+		Find the dep who do not have any employees 
+	Drawback : 
+		When your outer query processes millions of data then ,the inner query get processed millions and millions of times .
+		It is prefered to use joins , scalar, multiple row subquery if the problem can be solved.
+		
